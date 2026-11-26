@@ -226,3 +226,61 @@ Verified successful Kafka producer and consumer operations through Spring Boot t
 ### Outcome
 
 Successfully implemented and functionally verified asynchronous claim event processing using Apache Kafka, with persistent event history available through a REST API.
+
+## Phase 8 – Automated Backend Testing
+
+**Start Time:** Approximately 02:07:20  
+**Completion Time:** 02:15:52  
+**Duration:** Approximately 8 minutes and 32 seconds
+
+### Objective
+
+Implement automated unit tests to verify backend business rules, exception handling and event publishing behaviour.
+
+### AI Assistance
+
+- Assisted in developing automated unit tests using JUnit and Mockito.
+- Provided guidance on mocking repository dependencies.
+- Suggested test scenarios for claim validation and business rules.
+- Provided Maven commands for executing automated tests.
+
+### Implementation
+
+Created ClaimServiceTest.java with six automated unit tests covering:
+
+- Retrieval of nonexistent claims.
+- Assignment of nonexistent claims.
+- Prevention of event publishing during failed operations.
+- Prevention of assignment for settled claims.
+- Assignment to nonexistent claims officers.
+- Prevention of cross-market claim assignments.
+
+### Issues Encountered and Resolved
+
+- An incorrect package import for ClaimStatus was identified.
+- The developer corrected the import and successfully executed the tests again.
+
+### Design Decisions
+
+- Used Mockito to isolate service logic from external dependencies.
+- Avoided modifying existing H2 database records during automated testing.
+- Prioritised essential business rules and failure scenarios due to the assessment time constraint.
+
+### Testing Results
+
+- Total tests: 6
+- Passed: 6
+- Failures: 0
+- Errors: 0
+- Skipped: 0
+- Maven build result: BUILD SUCCESS
+
+### Known Limitations
+
+- Automated testing primarily covers validation and failure scenarios.
+- Successful claim lifecycle operations were verified through manual Postman testing.
+- Comprehensive automated integration and frontend tests have not yet been implemented.
+
+### Outcome
+
+Successfully implemented and executed six automated backend unit tests, providing additional confidence in the application's business rules and exception handling.
