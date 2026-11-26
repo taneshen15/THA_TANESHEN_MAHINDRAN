@@ -107,3 +107,26 @@ The development environment was prepared before application development began.
 **Verification:** Manual Postman testing confirmed successful claim submission, assignment, assessment, settlement and rejection. Invalid claim amounts returned HTTP 400, while invalid status transitions returned HTTP 409. SQL queries through the H2 console confirmed one settled claim and one rejected claim, both with assigned officers and resolution timestamps.
 
 **Limitations:** User identities are simulated using user IDs rather than authentication. Claim filtering is performed in the service layer. Automated testing, information requests and Kafka integration remain pending.
+
+## Phase 5 — Additional Information Requests
+**TIME:** 1:10:08
+
+**Task:** Implement communication between claimants and claims officers during claim assessment.
+
+**Prompt:** Develop the DTOs, service layer and REST controller for requesting and responding to additional information.
+
+**AI Assistance:** AI generated five Java classes and provided Postman requests for functional testing.
+
+**Design Decisions:**
+
+- Restricted information requests to the assigned claims officer.
+- Restricted responses to the owner of the claim.
+- Allowed one outstanding information request per claim at a time.
+- Automatically changed the claim status to INFORMATION_REQUIRED when additional information was requested.
+- Automatically restored the claim status to UNDER_REVIEW after the claimant responded.
+- Preserved previous questions and responses in a separate database table.
+- Used database transactions to maintain consistency between claim and information request records.
+
+**Verification:** All manual Postman requests returned the expected responses. SQL queries through the H2 console confirmed that the question and claimant response were stored successfully, the information request status changed to RESPONDED, and the claim returned to UNDER_REVIEW.
+
+**Limitations:** User identities remain simulated. Authentication, negative-path testing for information requests and Kafka event integration are pending.
