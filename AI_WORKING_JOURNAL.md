@@ -43,3 +43,19 @@ The development environment was prepared before application development began.
 **Override:** Changed the AI-proposed application name from ClaimFlow to FastClaims based on personal preference.
 
 **Verification:** Confirmed the Git repository was initialised and the README, AI working journal and .gitignore files were created.
+
+## Phase 2 — Spring Boot Backend Setup
+
+**Task:** Initialise the Spring Boot backend, configure H2 and establish REST API connectivity.
+
+**Prompt:** Guide the setup of the backend using the selected technology stack.
+
+**AI Assistance:** AI recommended the Spring Boot dependencies, generated the H2 database configuration and provided a REST health controller.
+
+**Decision:** Used Spring Boot 4.x instead of the initially proposed Spring Boot 3.5.x due to version availability in Spring Initializr.
+
+**Design Decision:** Selected file-based H2 storage to preserve data between application restarts.
+
+**Correction:** The initial health controller encountered a startup error. AI identified a likely package declaration mismatch. The package declaration was corrected to match the generated project structure, and the application was rebuilt.
+
+**Verification:** Spring Boot started successfully on port 8080. The health endpoint returned the expected JSON response through the browser and HTTP 200 OK through Postman.
