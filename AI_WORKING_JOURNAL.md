@@ -82,3 +82,28 @@ The development environment was prepared before application development began.
 - Used conditional sample data initialisation to prevent duplicate users.
 
 **Verification:** Spring Boot started successfully, Hibernate initialised the database schema, and the H2 console confirmed that the application tables and sample user records were created.
+
+## Phase 4 — REST APIs and Claim Business Logic
+
+**Task:** Implement REST APIs and business logic for the insurance claim lifecycle.
+
+**Prompt:** Develop the DTOs, service layer, REST controllers and exception handling required for claim submission, assignment, assessment, settlement and rejection.
+
+**AI Assistance:** AI generated the Java classes and provided Postman requests for functional testing.
+
+**Design Decisions:**
+
+- Used a layered architecture to separate controllers, business logic and database operations.
+- Used Java records as DTOs to reduce boilerplate code.
+- Implemented input validation and centralised exception handling.
+- Restricted claim updates to the assigned officer.
+- Implemented same-market officer assignment as a prototype business rule.
+- Restricted status transitions to maintain a consistent claim lifecycle.
+- Prevented settlement amounts from exceeding the claimed amount.
+- Required a reason when rejecting claims.
+
+**Correction:** A package declaration error occurred because a Java file was created in the incorrect folder. The developer independently corrected the file location.
+
+**Verification:** Manual Postman testing confirmed successful claim submission, assignment, assessment, settlement and rejection. Invalid claim amounts returned HTTP 400, while invalid status transitions returned HTTP 409. SQL queries through the H2 console confirmed one settled claim and one rejected claim, both with assigned officers and resolution timestamps.
+
+**Limitations:** User identities are simulated using user IDs rather than authentication. Claim filtering is performed in the service layer. Automated testing, information requests and Kafka integration remain pending.
