@@ -8,8 +8,7 @@ import java.util.List;
 public interface ClaimEventRepository
         extends JpaRepository<ClaimEvent, Long> {
 
-    List<ClaimEvent> findByClaim_IdOrderByTimestampDesc(
-            Long claimId);
-
     boolean existsByEventId(String eventId);
+
+    List<ClaimEvent> findByClaim_IdOrderByTimestampDesc(Long claimId);
 }

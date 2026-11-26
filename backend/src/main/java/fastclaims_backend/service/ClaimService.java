@@ -1,5 +1,9 @@
 package fastclaims_backend.service;
 
+import fastclaims_backend.kafka.ClaimEventMessage;
+import org.springframework.context.ApplicationEventPublisher;
+import java.util.UUID;
+
 import fastclaims_backend.dto.*;
 import fastclaims_backend.entity.*;
 import fastclaims_backend.enums.ClaimStatus;
@@ -20,15 +24,18 @@ public class ClaimService {
     private final ClaimRepository claimRepository;
     private final ClaimantRepository claimantRepository;
     private final ClaimsOfficerRepository officerRepository;
+    private final ApplicationEventPublisher eventPublisher;
 
     public ClaimService(
             ClaimRepository claimRepository,
             ClaimantRepository claimantRepository,
-            ClaimsOfficerRepository officerRepository) {
+            ClaimsOfficerRepository claimsOfficerRepository,
+            ApplicationEventPublisher eventPublisher) {
 
         this.claimRepository = claimRepository;
         this.claimantRepository = claimantRepository;
-        this.officerRepository = officerRepository;
+        this.officerRepository = claimsOfficerRepository;
+        this.eventPublisher = eventPublisher;
     }
 
     // Submit a new claim
@@ -53,9 +60,15 @@ public class ClaimService {
         claim.setEstimatedLiability(request.claimedAmount());
         claim.setStatus(ClaimStatus.SUBMITTED);
 
-        return ClaimResponse.from(
-            claimRepository.saveAndFlush(claim)
+        Claim savedClaim = claimRepository.saveAndFlush(claim);
+
+        publishEvent(
+                savedClaim,
+                "CLAIM_SUBMITTED",
+                "A new insurance claim has been submitted."
         );
+
+        return ClaimResponse.from(savedClaim);
     }
 
     // Retrieve a claim by ID
@@ -126,9 +139,15 @@ public class ClaimService {
         claim.setOfficer(officer);
         claim.setStatus(ClaimStatus.ASSIGNED);
 
-        return ClaimResponse.from(
-            claimRepository.saveAndFlush(claim)
+        Claim savedClaim = claimRepository.saveAndFlush(claim);
+
+        publishEvent(
+                savedClaim,
+                "CLAIM_ASSIGNED",
+                "Claim assigned to a claims officer."
         );
+
+        return ClaimResponse.from(savedClaim);
     }
 
     // Update claim status and assessment
@@ -233,9 +252,15 @@ public class ClaimService {
 
         claim.setStatus(next);
 
-        return ClaimResponse.from(
-            claimRepository.saveAndFlush(claim)
+        Claim savedClaim = claimRepository.saveAndFlush(claim);
+
+        publishEvent(
+                savedClaim,
+                "CLAIM_" + savedClaim.getStatus().name(),
+                "Claim status updated to " + savedClaim.getStatus().name()
         );
+
+        return ClaimResponse.from(savedClaim);
     }
 
     // Internal helper method
@@ -246,5 +271,19 @@ public class ClaimService {
                 HttpStatus.NOT_FOUND,
                 "Claim not found: " + id
             ));
+    }
+
+    private void publishEvent(
+            Claim claim,
+            String eventType,
+            String description) {
+
+        eventPublisher.publishEvent(new ClaimEventMessage(
+                UUID.randomUUID().toString(),
+                claim.getId(),
+                eventType,
+                description,
+                LocalDateTime.now()
+        ));
     }
 }

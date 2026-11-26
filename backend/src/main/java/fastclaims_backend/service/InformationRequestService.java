@@ -1,5 +1,9 @@
 package fastclaims_backend.service;
 
+import fastclaims_backend.kafka.ClaimEventMessage;
+import org.springframework.context.ApplicationEventPublisher;
+import java.util.UUID;
+
 import fastclaims_backend.dto.*;
 import fastclaims_backend.entity.*;
 import fastclaims_backend.enums.*;
@@ -19,13 +23,16 @@ public class InformationRequestService {
 
     private final ClaimRepository claimRepository;
     private final InformationRequestRepository informationRepository;
+    private final ApplicationEventPublisher eventPublisher;
 
     public InformationRequestService(
             ClaimRepository claimRepository,
-            InformationRequestRepository informationRepository) {
+            InformationRequestRepository informationRepository,
+            ApplicationEventPublisher eventPublisher) {
 
         this.claimRepository = claimRepository;
         this.informationRepository = informationRepository;
+        this.eventPublisher = eventPublisher;
     }
 
     // Officer requests additional information
@@ -61,9 +68,16 @@ public class InformationRequestService {
 
         claimRepository.saveAndFlush(claim);
 
-        return InformationResponse.from(
-            informationRepository.saveAndFlush(request)
+        InformationRequest savedRequest =
+                informationRepository.saveAndFlush(request);
+
+        publishEvent(
+                claim,
+                "INFORMATION_REQUESTED",
+                "Claims officer requested additional information."
         );
+
+        return InformationResponse.from(savedRequest);
     }
 
     // Claimant responds to information request
@@ -113,8 +127,13 @@ public class InformationRequestService {
         informationRepository.saveAndFlush(request);
 
         claim.setStatus(ClaimStatus.UNDER_REVIEW);
-
         claimRepository.saveAndFlush(claim);
+
+        publishEvent(
+                claim,
+                "INFORMATION_RESPONDED",
+                "Claimant provided the requested information."
+        );
 
         return InformationResponse.from(request);
     }
@@ -138,5 +157,19 @@ public class InformationRequestService {
                 HttpStatus.NOT_FOUND,
                 "Claim not found"
             ));
+    }
+
+    private void publishEvent(
+            Claim claim,
+            String eventType,
+            String description) {
+
+        eventPublisher.publishEvent(new ClaimEventMessage(
+                UUID.randomUUID().toString(),
+                claim.getId(),
+                eventType,
+                description,
+                LocalDateTime.now()
+        ));
     }
 }

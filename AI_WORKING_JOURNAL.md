@@ -157,3 +157,72 @@ The development environment was prepared before application development began.
 **Verification:** Postman returned the expected dashboard statistics. An SQL query through the H2 console independently confirmed an outstanding liability of SGD 3,200 for the Singapore market.
 
 **Limitations:** Dashboard calculations are performed in the service layer rather than through optimised database aggregation queries. Currency is inferred from the claim market instead of being stored explicitly.
+
+## Phase 7 – Apache Kafka Integration
+
+**Start Time:** Approximately 01:17:20  
+**Completion Time:** 02:07:20  
+**Duration:** Approximately 50 minutes
+
+### Objective
+
+Implement event-driven communication using Apache Kafka to track claim lifecycle activities and maintain a persistent event history.
+
+### AI Assistance
+
+- Assisted in configuring Apache Kafka using Docker Compose.
+- Generated the Kafka event message structure, producer and consumer.
+- Assisted in integrating event publishing into the existing claim and information request services.
+- Generated the event history API.
+- Provided troubleshooting guidance and Postman testing instructions.
+
+### Implementation
+
+- Configured Apache Kafka and created the `claim-events` topic.
+- Implemented JSON serialization and deserialization for Kafka messages.
+- Configured event publishing after successful database transactions.
+- Implemented unique event identifiers and duplicate event detection.
+- Integrated seven claim lifecycle event types.
+- Implemented persistent event storage in the H2 database.
+- Created the event history REST API.
+
+### Issues Encountered and Resolved
+
+- Kafka initially failed to start due to a Docker volume permission issue. The custom storage configuration was removed to resolve the issue.
+- A repository variable naming mismatch occurred in ClaimService.java. The constructor was corrected to match the existing repository declaration.
+- An unused method warning appeared because the event publishing method had not been called. The relevant claim lifecycle methods were updated.
+- VS Code displayed an unknown property warning for `app.kafka.topic`. This was identified as an intentional custom configuration property.
+
+### Design Decisions
+
+- Used the claim ID as the Kafka message key to support event ordering for individual claims.
+- Used UUIDs to uniquely identify events and prevent duplicate database records.
+- Published events after database transactions were committed to avoid generating events for unsuccessful operations.
+- Kept event descriptions generic to minimise unnecessary exposure of claimant information.
+- Returned event history in reverse chronological order.
+
+### Testing and Verification
+
+Successfully tested the following operations using Postman:
+
+- Claim submission.
+- Claim assignment.
+- Claim status update.
+- Additional information request.
+- Claimant response.
+- Claim settlement.
+- Event history retrieval.
+
+Verified successful Kafka producer and consumer operations through Spring Boot terminal logs. The event history API returned all six expected events for the tested claim.
+
+### Known Limitations
+
+- Kafka uses a single broker suitable for local development.
+- Kafka messages may be lost when the container is recreated.
+- Guaranteed event delivery is not implemented through a transactional outbox.
+- Rejection event publishing and duplicate-message handling have not been independently tested.
+- Claims created before Kafka integration do not have historical events automatically generated.
+
+### Outcome
+
+Successfully implemented and functionally verified asynchronous claim event processing using Apache Kafka, with persistent event history available through a REST API.
