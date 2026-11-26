@@ -384,3 +384,108 @@ All ten integration checks passed:
 ### Outcome
 
 Successfully verified the complete claim lifecycle through the Angular frontend, including database updates, Kafka event processing and dashboard statistics.
+
+## Phase 11 – Final System Testing
+
+**Start Time:** Immediately after Phase 10 (exact time not recorded)  
+**Completion Time:** 02:38:30  
+**Combined Duration of Phases 10 and 11:** 11 minutes and 38 seconds
+
+### Objective
+
+Verify the reliability, validation, functionality and build readiness of the FastClaims application.
+
+### AI Assistance
+
+- Suggested additional testing scenarios for claim rejection and invalid settlements.
+- Provided expected results for frontend validation.
+- Provided commands for generating frontend and backend production builds.
+- Assisted in establishing the final system testing checklist.
+
+### Testing Results
+
+All nine final system checks passed:
+
+- Claim rejection.
+- Kafka rejection event recording.
+- Dashboard rejection statistics.
+- Invalid settlement handling.
+- Required field validation.
+- Negative claim amount validation.
+- Data retrieval after browser refresh.
+- Angular production build.
+- Spring Boot application packaging.
+
+### Overall Testing Summary
+
+- Automated backend unit tests: 6/6 passed.
+- Frontend integration checks: 10/10 passed.
+- Final system checks: 9/9 passed.
+- Additional manual REST API testing was completed during earlier development phases.
+
+### Known Limitations
+
+- Automated frontend and comprehensive integration tests were not implemented.
+- User identities are simulated rather than authenticated.
+- Kafka operates using a single local broker.
+- Database persistence across a backend restart was not independently tested during this phase.
+- Spring Boot packaging was performed with tests skipped after the targeted unit tests had passed.
+
+### Outcome
+
+Successfully verified the implemented claim lifecycle, frontend integration, validation rules, dashboard statistics, Kafka event history and application build readiness.
+
+## Phase 12 – Final Documentation and Submission Preparation
+
+**Start Time:** 02:38:30  
+**Documentation Completion Time:** 02:41:15  
+**Documentation Duration:** 2 minutes and 45 seconds  
+**Final Project Completion Time:** [Insert final stopwatch time]
+
+### Objective
+
+Complete the project documentation, review the assessment requirements and prepare the Git repository for submission.
+
+### AI Assistance
+
+- Assisted in preparing the README documentation.
+- Generated architecture diagrams using Mermaid.
+- Reviewed the original assessment requirements against the implemented functionality.
+- Provided Git verification commands.
+- Assisted in identifying technical limitations and future improvements.
+
+### Implementation
+
+- Completed README.md with project features, technology stack, setup instructions, API endpoints, testing results and known limitations.
+- Created ARCHITECTURE.md with system architecture, entity relationships, claim lifecycle and Kafka event processing diagrams.
+- Reviewed the AI working journal.
+- Verified the nine existing incremental Git commits.
+- Confirmed that no remote repository was configured.
+- Checked that common generated files and local database files were excluded from Git.
+
+### Prioritisation and Trade-offs
+
+The backend was prioritised before frontend development. Core business functionality, database operations, validation and asynchronous event processing were implemented before the user interface.
+
+A monolithic backend, file-based H2 database and shared Angular interface were selected to reduce implementation complexity within the three-hour target.
+
+Production authentication, external notifications, document uploads and comprehensive market coverage were deferred to prioritise a functional and tested claim lifecycle.
+
+### Final Testing Summary
+
+- Automated backend unit tests: 6/6 passed.
+- Frontend integration checks: 10/10 passed.
+- Final system checks: 9/9 passed.
+- Additional manual REST API tests completed successfully.
+- Angular production build completed successfully.
+- Spring Boot application packaging completed successfully.
+
+### Final Reflection
+
+AI was used extensively throughout development to assist with planning, code generation, troubleshooting, testing and documentation.
+
+I directed the development process, selected implementation priorities, reviewed generated solutions, corrected implementation issues and manually verified application functionality.
+
+The resulting application demonstrates full-stack development, REST API design, relational database modelling, asynchronous event processing and insurance claims management within a time-constrained development sprint.
+
+FastClaims is a functional proof of concept rather than a production-ready insurance platform.
