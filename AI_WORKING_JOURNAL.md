@@ -284,3 +284,103 @@ Created ClaimServiceTest.java with six automated unit tests covering:
 ### Outcome
 
 Successfully implemented and executed six automated backend unit tests, providing additional confidence in the application's business rules and exception handling.
+
+## Phase 9 – Angular Frontend Development
+
+**Start Time:** Approximately 02:15:52  
+**Completion Time:** 02:26:52  
+**Duration:** Approximately 11 minutes
+
+### Objective
+
+Develop a functional and visually presentable frontend for the FastClaims insurance claims management system.
+
+### AI Assistance
+
+- Provided Angular project initialisation commands.
+- Assisted in configuring the Angular development proxy and HTTP client.
+- Generated the API service for communication with Spring Boot.
+- Assisted in developing the TypeScript logic, HTML templates and CSS styling.
+
+### Implementation
+
+- Initialised the Angular application.
+- Created a custom dark-themed dashboard inspired by Creative Tim's Black Dashboard.
+- Implemented navigation between dashboard, claim listing, claim submission and claim details.
+- Implemented dashboard statistics, status charts, market liabilities and officer workload.
+- Developed claim assessment forms, information request interfaces and event history displays.
+- Configured responsive styling for different screen sizes.
+
+### Design Decisions
+
+- Used a custom dashboard rather than an external template to reduce development time.
+- Used a single Angular component to simplify implementation within the assessment time constraint.
+- Configured an Angular development proxy to communicate with the backend without introducing additional CORS configuration.
+- Used a centralised API service to organise HTTP requests.
+
+### Testing Results
+
+- Angular application compiled successfully.
+- Dashboard displayed actual backend statistics.
+- Navigation between pages worked successfully.
+- Frontend successfully connected to Spring Boot.
+
+### Known Limitations
+
+- TypeScript API response interfaces were not fully defined.
+- Frontend components could be separated further for improved maintainability.
+- Automated frontend tests were not implemented.
+
+### Outcome
+
+Successfully developed a functional Angular frontend for FastClaims.
+
+---
+
+## Phase 10 – Frontend and Backend Integration
+
+**Start Time:** 02:26:52  
+**Completion Time:** [Insert stopwatch time]  
+**Duration:** [Insert duration]
+
+### Objective
+
+Verify communication between the Angular frontend, Spring Boot backend, H2 database and Apache Kafka.
+
+### AI Assistance
+
+- Provided structured end-to-end testing scenarios.
+- Suggested expected results for each claim lifecycle operation.
+- Assisted in verifying dashboard statistics and asynchronous Kafka event processing.
+
+### Testing Results
+
+All ten integration checks passed:
+
+- Claim submission.
+- Officer assignment.
+- Market-specific officer selection.
+- Starting claim review.
+- Saving claim assessment.
+- Requesting additional information.
+- Submitting claimant responses.
+- Claim settlement.
+- Kafka event history display.
+- Dashboard statistics updates.
+
+### Design Decisions
+
+- Displayed backend validation errors through the frontend.
+- Implemented delayed event history refresh to accommodate asynchronous Kafka processing.
+- Restricted available officer selections according to the claim's market.
+- Used simulated claimant and officer identities for demonstration purposes.
+
+### Known Limitations
+
+- Authentication and production-level access control are not implemented.
+- Kafka events may not appear immediately due to asynchronous processing.
+- Integration testing was performed manually.
+
+### Outcome
+
+Successfully verified the complete claim lifecycle through the Angular frontend, including database updates, Kafka event processing and dashboard statistics.
