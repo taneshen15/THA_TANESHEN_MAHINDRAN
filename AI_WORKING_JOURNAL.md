@@ -1,0 +1,45 @@
+# AI Working Journal — FastClaims
+
+## Development Environment
+
+The development environment was prepared before application development began.
+
+| Software | Version | Purpose |
+|---|---|---|
+| Visual Studio Code | 1.148.0 | Code development |
+| Java JDK | 21.0.13.1 | Backend development |
+| Node.js | 22.23.5 | Frontend development environment |
+| npm | 10.9.9 | Frontend dependency management |
+| Angular CLI | 21.2.31 | Angular application development |
+| Git | 2.56.1 | Version control |
+| WSL | 2 | Linux environment for Docker |
+| Docker | 29.9.3 | Container management |
+| Docker Compose | 5.7.1 | Container configuration |
+| Apache Kafka | 4.1.0 | Event-driven communication |
+| Postman Web and Desktop Agent | — | API testing |
+
+## Selected Technologies
+
+- Spring Boot for backend development and REST APIs.
+- Angular for frontend development.
+- H2 for local database storage.
+- Maven Wrapper for Java dependency management and builds.
+- Apache Kafka for asynchronous event processing.
+
+## Phase 1 — Project Structure and Git Initialisation
+
+**Date:** 26 November 2026
+
+**Task:** Establish the initial project structure and version control.
+
+**Prompt:** Begin development using the agreed implementation plan and three-hour development target.
+
+**AI Assistance:** AI suggested separating the frontend, backend and documentation into dedicated directories within a single Git repository.
+
+**Proposed Approach:** Use a single repository to simplify development, version control and submission.
+
+**Reasoning:** This reduces unnecessary complexity and makes the project easier to maintain and reproduce within the assessment time limit.
+
+**Override:** Changed the AI-proposed application name from ClaimFlow to FastClaims based on personal preference.
+
+**Verification:** Confirmed the Git repository was initialised and the README, AI working journal and .gitignore files were created.
