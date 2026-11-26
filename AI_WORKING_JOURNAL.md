@@ -59,3 +59,26 @@ The development environment was prepared before application development began.
 **Correction:** The initial health controller encountered a startup error. AI identified a likely package declaration mismatch. The package declaration was corrected to match the generated project structure, and the application was rebuilt.
 
 **Verification:** Spring Boot started successfully on port 8080. The health endpoint returned the expected JSON response through the browser and HTTP 200 OK through Postman.
+
+## Phase 3 — Database Entities and Repositories
+
+**Task:** Design and implement the database structure for FastClaims.
+
+**Prompt:** Create the database entities, enums and repositories required for insurance claims management.
+
+**AI Assistance:** AI generated five JPA entities, three enums and five repositories. AI also provided a data initialiser to populate the database with fictional claimants and claims officers.
+
+**Decision:** Use a relational database model with separate entities for claims, claimants, claims officers, information requests and claim events.
+
+**Reasoning:** Separating these entities reduces data duplication and supports relationships between claims, users and historical activities.
+
+**Design Decisions:**
+
+- Used BigDecimal for monetary values to avoid floating-point precision issues.
+- Used enums to restrict claim types and statuses.
+- Added optimistic locking to help prevent conflicting claim updates.
+- Separated information requests from claims to preserve communication history.
+- Added unique event identifiers to support duplicate-event protection during Kafka processing.
+- Used conditional sample data initialisation to prevent duplicate users.
+
+**Verification:** Spring Boot started successfully, Hibernate initialised the database schema, and the H2 console confirmed that the application tables and sample user records were created.
