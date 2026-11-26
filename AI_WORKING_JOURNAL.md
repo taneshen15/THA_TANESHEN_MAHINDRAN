@@ -130,3 +130,30 @@ The development environment was prepared before application development began.
 **Verification:** All manual Postman requests returned the expected responses. SQL queries through the H2 console confirmed that the question and claimant response were stored successfully, the information request status changed to RESPONDED, and the claim returned to UNDER_REVIEW.
 
 **Limitations:** User identities remain simulated. Authentication, negative-path testing for information requests and Kafka event integration are pending.
+
+## Phase 6 — Dashboard Statistics
+
+**Stopwatch Start:** 01:10:00  
+**Stopwatch Completion:** 01:17:20  
+**Duration:** 7 minutes and 20 seconds
+
+**Task:** Implement a dashboard API that calculates real-time statistics from the existing claims database.
+
+**Prompt:** Develop the DTO, service and REST controller for dashboard statistics, officer workload, average resolution time and outstanding financial liability.
+
+**AI Assistance:** AI generated three Java classes and provided instructions for API testing and database verification.
+
+**Design Decisions:**
+
+- Calculated dashboard statistics dynamically rather than using hardcoded values.
+- Used Java Streams to filter, group and aggregate claim records.
+- Calculated average resolution time using claim creation and resolution timestamps.
+- Excluded settled and rejected claims from outstanding liability calculations.
+- Separated financial amounts by market to avoid combining different currencies.
+- Provided a single REST endpoint to retrieve all dashboard statistics.
+
+**Correction:** An import error occurred while implementing DashboardController.java. The developer independently identified and corrected the issue.
+
+**Verification:** Postman returned the expected dashboard statistics. An SQL query through the H2 console independently confirmed an outstanding liability of SGD 3,200 for the Singapore market.
+
+**Limitations:** Dashboard calculations are performed in the service layer rather than through optimised database aggregation queries. Currency is inferred from the claim market instead of being stored explicitly.
